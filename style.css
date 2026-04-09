@@ -1,0 +1,401 @@
+
+:root {
+    --paper: #fdfaf1;
+    --paper-darker: #f5efe1;
+    --ink-primary: #3a3a3a;
+    --ink-secondary: #7a7a7a;
+    --ink-muted: #b0b0b0;
+    --accent-pink: #ff6b8a;
+    --accent-pink-dark: #e65372;
+    --accent-blue: #4fc3f7;
+    --accent-blue-dark: #35aadc;
+
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    
+    --font-handwritten: 'Caveat', cursive;
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-ui: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    touch-action: pan-y;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--paper-darker);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g fill-rule="evenodd"><g fill="%23d4c8b4" fill-opacity="0.1"><path opacity=".5" d="M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z"/></g></g></svg>');
+    color: var(--ink-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+#game-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 800px;
+    width: 100%;
+}
+
+#game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+}
+
+.game-title {
+    font-family: var(--font-handwritten);
+    font-size: 36px;
+    color: var(--accent-pink);
+    font-weight: 700;
+}
+
+#score-panel {
+    display: flex;
+    gap: 12px;
+}
+
+.score-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--paper-darker);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.score-box.player-one {
+    border-left: 4px solid var(--accent-pink);
+}
+
+.score-box.player-two {
+    border-left: 4px solid var(--accent-blue);
+}
+
+.score-label {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    color: var(--ink-secondary);
+}
+
+.score-value {
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    color: var(--accent-pink-dark);
+    min-width: 48px;
+    text-align: right;
+}
+
+.score-box.player-two .score-value {
+    color: var(--accent-blue-dark);
+}
+
+#game-container {
+    position: relative;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    max-height: calc(100vh - 150px);
+    border: 1px solid rgba(0,0,0,0.07);
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border-radius: var(--radius-lg);
+    background-color: #fff8f9; /* Match canvas background */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(253, 250, 241, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.overlay-card {
+    text-align: center;
+    padding: 40px 48px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(0,0,0,0.08);
+    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 600px) {
+    .overlay-card {
+        padding: 24px 24px;
+        width: 90%;
+    }
+}
+
+.overlay-card h2 {
+    font-family: var(--font-handwritten);
+    font-size: 48px;
+    color: var(--accent-pink);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.join-match-group { display: flex; gap: 12px; margin-top: 16px; width: 100%; }
+#input-match-id { flex: 1; padding: 12px 16px; font-family: var(--font-ui); font-size: 16px; color: var(--ink-primary); background: var(--paper-darker); border: 2px solid var(--ink-muted); border-radius: var(--radius-md); outline: none; transition: var(--transition-fast); }
+#input-match-id:focus { border-color: var(--accent-blue); background: var(--paper); }
+.lobby-code { font-family: var(--font-pixel); font-size: 24px; letter-spacing: 4px; color: var(--accent-blue); background: var(--paper-darker); padding: 24px; border-radius: var(--radius-md); margin: 24px 0; border: 2px dashed var(--accent-blue); user-select: all; text-align: center; }
+.waiting-text { font-size: 16px; color: var(--ink-secondary); margin-bottom: 32px; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+.tagline {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    margin-bottom: 32px;
+    font-weight: 600;
+}
+
+.final-score {
+    font-family: var(--font-pixel);
+    font-size: 16px;
+    color: var(--ink-primary);
+    margin-bottom: 8px;
+}
+
+.high-score {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border: 2px solid var(--ink-primary);
+    border-radius: var(--radius-md);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink-primary);
+}
+
+.btn-primary {
+    background: var(--accent-pink);
+    border-color: var(--accent-pink);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: var(--accent-pink-dark);
+    border-color: var(--accent-pink-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--paper-darker);
+    border-color: var(--ink-primary);
+}
+
+.btn-ghost {
+    border-color: transparent;
+    color: var(--ink-secondary);
+}
+
+.btn-ghost:hover {
+    background: var(--paper-darker);
+    color: var(--ink-primary);
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+.controls-hint {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--paper-darker);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.key-group {
+    display: flex;
+    gap: 4px;
+}
+
+kbd {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    background: var(--paper-darker);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 2px solid rgba(0,0,0,0.15);
+    border-radius: 6px;
+    color: var(--ink-secondary);
+}
+
+.control-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#game-footer {
+    text-align: center;
+    padding: 12px;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.hint kbd {
+    font-size: 8px;
+    min-width: 24px;
+    height: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shake 0.4s ease;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    #game-header {
+        padding: 12px 16px;
+    }
+
+    .game-title {
+        font-size: 28px;
+    }
+
+    .score-box {
+        padding: 6px 10px;
+    }
+
+    .score-label {
+        font-size: 8px;
+    }
+
+    .score-value {
+        font-size: 11px;
+        min-width: 36px;
+    }
+
+    .overlay-card {
+        padding: 28px 24px;
+    }
+
+    .overlay-card h2 {
+        font-size: 36px;
+    }
+
+    .btn {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .controls-hint {
+        gap: 20px;
+    }
+
+    kbd {
+        min-width: 24px;
+        height: 24px;
+        font-size: 8px;
+    }
+}

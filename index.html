@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Pixel Snakes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <header id="game-header">
+            <h1 class="game-title">Pixel Snakes</h1>
+            <div id="score-panel">
+                <div class="score-box player-one">
+                    <span class="score-label">P1</span>
+                    <span class="score-value" id="score-p1">0</span>
+                </div>
+                <div class="score-box player-two hidden">
+                    <span class="score-label">P2</span>
+                    <span class="score-value" id="score-p2">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main id="game-container">
+            <canvas id="game-canvas"></canvas>
+            
+            <div id="start-screen" class="overlay">
+                <div class="overlay-card">
+                    <h2>Pixel Snakes</h2>
+                    <p class="tagline">A retro arcade experience</p>
+                    
+                    <div class="menu-buttons">
+                        <button class="btn btn-primary" id="btn-single">
+                            Single Player
+                        </button>
+                        <button class="btn btn-secondary" id="btn-multi">
+                            Local Co-op
+                        </button>
+                        <button class="btn btn-secondary" id="btn-online">
+                            Online
+                        </button>
+                    </div>
+                    
+                    <div class="controls-hint">
+                        <div class="control-group">
+                            <span class="key-group">
+                                <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+                            </span>
+                            <span class="control-label">Player 1</span>
+                        </div>
+                        <div class="control-group">
+                            <span class="key-group">
+                                <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+                            </span>
+                            <span class="control-label">Player 2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="online-screen" class="overlay hidden">
+                <div class="overlay-card">
+                    <h2>Online Multiplayer</h2>
+                    <div class="menu-buttons">
+                        <button class="btn btn-primary" id="btn-create-match">Create Match</button>
+                        <div class="join-match-group">
+                            <input type="text" id="input-match-id" placeholder="Enter Match ID">
+                            <button class="btn btn-secondary" id="btn-join-match">Join</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost" id="btn-online-back">Back</button>
+                </div>
+            </div>
+
+            <div id="lobby-screen" class="overlay hidden">
+                <div class="overlay-card">
+                    <h2>Lobby</h2>
+                    <p>Share this code with a friend:</p>
+                    <div class="lobby-code" id="lobby-code-display"></div>
+                    <p class="waiting-text">Waiting for player to join...</p>
+                    <button class="btn btn-ghost" id="btn-lobby-back">Cancel</button>
+                </div>
+            </div>
+
+            <div id="pause-screen" class="overlay hidden">
+                <div class="overlay-card">
+                    <h2>Paused</h2>
+                    <div class="menu-buttons">
+                        <button class="btn btn-primary" id="btn-resume">Resume</button>
+                        <button class="btn btn-secondary" id="btn-restart">Restart</button>
+                        <button class="btn btn-ghost" id="btn-quit">Main Menu</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameover-screen" class="overlay hidden">
+                <div class="overlay-card">
+                    <h2 id="gameover-title">Game Over</h2>
+                    <p class="final-score">Score: <span id="final-score">0</span></p>
+                    <p class="high-score">Best: <span id="high-score">0</span></p>
+                 
+                    <div class="menu-buttons">
+                        <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+                        <button class="btn btn-ghost" id="btn-menu">Main Menu</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer id="game-footer">
+            <span class="hint">Press <kbd>ESC</kbd> to pause</span>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="settings.js"></script>
+    <script src="particles.js"></script>
+    <script src="food.js"></script>
+    <script src="snake.js"></script>
+    <script src="online.js"></script>
+    <script src="ui.js"></script>
+    <script src="gaming.js"></script>
+</body>
+</html>
