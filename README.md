@@ -1,6 +1,6 @@
 # Snakes
 
-A retro arcade snake experience built with pure HTML, CSS, and JavaScript. Play solo, challenge a friend locally, or compete online using Supabase real-time multiplayer!
+A retro snake experience built with pure HTML, CSS, and JavaScript. Play solo, challenge a friend locally, or compete online using real-time multiplayer made with Supabase!
 
 **Play the game here:** [snakes-orpin.vercel.app](https://snakes-orpin.vercel.app)
 
